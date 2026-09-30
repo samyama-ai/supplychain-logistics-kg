@@ -1,7 +1,13 @@
 server:
-  name: {{KG_SLUG}}-kg
-  description: Query the {{KG_NAME}} knowledge graph
+  name: supplychain-logistics-kg
+  description: Query the supply chain and logistics knowledge graph
+
 graph:
+  # Used when SUPPLYCHAIN_KG_URL is set or --url is given. With neither, the
+  # server loads the graph into an embedded engine at start-up.
   host: 127.0.0.1
   port: 8080
-  tenant: {{KG_SLUG}}
+  # No tenant. On Samyama v1.7.0 the graph/tenant parameter did not isolate --
+  # every tenant read and wrote one graph (samyama-graph issue 15). Give this
+  # KG a server of its own rather than a tenant on a shared one, and never
+  # pass --reset to a server that holds another graph.
