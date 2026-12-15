@@ -7,8 +7,8 @@ what is invented.
 
 | Layer | Nodes | Edges | What it is |
 |---|---:|---:|---|
-| Real | 2,524 | 2,244 | Places and classifications, from public sources free of restrictions on use |
-| Generated | 20,812 | 131,045 | Everything that moves or happens, invented from a seed |
+| Real | 2,522 | 2,242 | Places and classifications, from public sources free of restrictions on use |
+| Generated | 20,846 | 131,907 | Everything that moves or happens, invented from a seed |
 
 Every node and every edge carries `provenance` (`real` or `synthetic`), so the
 split is a query and not only a claim in this document:
@@ -81,7 +81,7 @@ They are never patched.
 
 | Reason | Count | |
 |---|---:|---|
-| `ports_dropped_no_country_within_50km` | 80 | No UN/LOCODE location near enough to say which country the port is in. Mombasa is one: its nearest location is 53 km away. |
+| `ports_dropped_no_country_within_50km` | 79 | No UN/LOCODE location near enough to say which country the port is in. Mombasa is one: its nearest location is 53 km away. |
 | `ports_dropped_listed_twice` | 24 | Natural Earth lists the port more than once; the most prominent entry is kept. |
 | `airports_dropped_unknown_country` | 1 | Country code `XK` (Kosovo) is not in the ISO country list. |
 | `hs_chapters_dropped_no_section` | 1 | Chapter 99, "commodities not specified", is a reporting bucket with no HS section. |
@@ -94,13 +94,13 @@ seed `20260929`.
 | Label | Count | |
 |---|---:|---|
 | Disruption | 63 | 3 chokepoint scenarios and 60 port events |
-| TransitMonth | 437 | Monthly traffic per chokepoint |
+| TransitMonth | 440 | Monthly traffic per chokepoint |
 | Product | 110 | 15 product families with bills of materials |
 | Company | 600 | Suppliers, manufacturers, distributors, retailers |
-| Facility | 814 | Plants, warehouses, distribution centres, cross-docks |
+| Facility | 808 | Plants, warehouses, distribution centres, cross-docks |
 | Carrier | 44 | Ocean, air and road |
 | PurchaseOrder | 9,000 | |
-| Shipment | 9,744 | Sea, air and road |
+| Shipment | 9,781 | Sea, air and road |
 
 Two kinds of edge are generated **between real nodes**: `CONNECTS_TO`, a sea
 lane between two real ports, and `DEPENDS_ON`, from a real country to a real

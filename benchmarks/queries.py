@@ -348,6 +348,81 @@ ORDER BY chapters DESC, section
 LIMIT $limit
 """,
     },
+    {
+        "id": "SC17",
+        "title": "Where to divert when a port goes down",
+        "layer": "both",
+        "question": ("This port is out. Which ports it already has a sea lane to "
+                     "are still open, how far are they, and what do they serve "
+                     "today?"),
+        "why_graph": ("A diversion is a step across the network, not a row in a "
+                      "table: from the port that failed, along its lanes, to "
+                      "ports that are not themselves disrupted, and on to what "
+                      "each of those already serves."),
+        "params": {"port": "Los Angeles", "limit": 10},
+        "cypher": """
+MATCH (hit:Port)-[lane:CONNECTS_TO]->(alt:Port)
+WHERE hit.name = $port
+  AND NOT EXISTS { MATCH (:Disruption)-[:AFFECTED]->(alt) }
+OPTIONAL MATCH (alt)<-[:SERVED_BY]-(f:Facility)
+WITH alt, lane, count(f) AS facilities_served
+WITH alt.name AS alternative, alt.iso3 AS country,
+     lane.distance_km AS distance_km, lane.transit_days AS transit_days,
+     facilities_served
+RETURN alternative, country, distance_km, transit_days, facilities_served
+ORDER BY distance_km, alternative
+LIMIT $limit
+""",
+    },
+    {
+        "id": "SC18",
+        "title": "Which lanes a chokepoint closure would strand",
+        "layer": "synthetic",
+        "question": ("If this strait closed, which sea lanes that cross it have "
+                     "no way round through one other port, and which have one?"),
+        "why_graph": ("Resilience is the absence of a path, and absence is only "
+                      "visible to something that looked for one. Counting the "
+                      "ways round each lane is a search per lane, not a join."),
+        "params": {"chokepoint": "Suez Canal", "limit": 10},
+        "cypher": """
+MATCH (o:Port)-[direct:CONNECTS_TO]->(d:Port)
+WHERE direct.chokepoint_names CONTAINS $chokepoint
+OPTIONAL MATCH (o)-[l1:CONNECTS_TO]->(via:Port)-[l2:CONNECTS_TO]->(d)
+WHERE NOT l1.chokepoint_names CONTAINS $chokepoint
+  AND NOT l2.chokepoint_names CONTAINS $chokepoint
+WITH o, d, direct, count(via) AS alternatives
+WITH o.name AS origin, d.name AS destination,
+     direct.distance_km AS direct_km, alternatives
+RETURN origin, destination, direct_km, alternatives
+ORDER BY alternatives, direct_km DESC, origin, destination
+LIMIT $limit
+""",
+    },
+    {
+        "id": "SC19",
+        "title": "What going round costs",
+        "layer": "synthetic",
+        "question": ("For the lanes that do have a way round this strait, how "
+                     "much further is it?"),
+        "why_graph": ("The answer is the difference between a route and the best "
+                      "of its alternatives -- two walks of the same network, "
+                      "compared. Neither walk is a row anything holds."),
+        "params": {"chokepoint": "Suez Canal", "limit": 10},
+        "cypher": """
+MATCH (o:Port)-[direct:CONNECTS_TO]->(d:Port)
+WHERE direct.chokepoint_names CONTAINS $chokepoint
+MATCH (o)-[l1:CONNECTS_TO]->(via:Port)-[l2:CONNECTS_TO]->(d)
+WHERE NOT l1.chokepoint_names CONTAINS $chokepoint
+  AND NOT l2.chokepoint_names CONTAINS $chokepoint
+WITH o, d, direct, min(l1.distance_km + l2.distance_km) AS detour_km
+WITH o.name AS origin, d.name AS destination,
+     direct.distance_km AS direct_km, detour_km,
+     round(detour_km - direct.distance_km) AS extra_km
+RETURN origin, destination, direct_km, detour_km, extra_km
+ORDER BY extra_km DESC, origin, destination
+LIMIT $limit
+""",
+    },
 ]
 
 PLACEHOLDER = re.compile(r"\$([a-z_][a-z0-9_]*)")

@@ -21,6 +21,8 @@ from benchmarks.reference import REFERENCES, Graph, check, rounded
 FIXTURE_PARAMS = {
     "SC03": {"iso3": "CHE"},
     "SC04": {"port": "Testport CHN-1"},
+    # The only fixture port with a lane to one that no disruption hit.
+    "SC17": {"port": "Testport IND-1"},
     "SC07": {"min_shipments": 1},
     "SC11": {"min_shipments": 1},
     "SC12": {"max_lpi": 3.0},

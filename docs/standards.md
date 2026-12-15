@@ -17,7 +17,7 @@ standard itself.** No conformance to any standard is claimed or certified.
 | **ISO 3166-1 alpha-3** | Countries | `Country.iso3`, and `iso3` on Port, Airport, Company, Facility, Carrier | The join key across every source |
 | **ISO 3166-1 alpha-2** | Countries | `Country.iso2` | Used to join airports and UN/LOCODE, which carry alpha-2 |
 | **UN M49** | Regions | `Country.region`, `Country.sub_region` | As published in the country-codes dataset |
-| **UN/LOCODE** | Ports | `Port.locode` | Edition 2024-2. Only 496 of 977 ports have one. Five characters, no space: `NLRTM`. |
+| **UN/LOCODE** | Ports | `Port.locode` | Edition 2024-2. Only 506 of 978 ports have one. Five characters, no space: `NLRTM`. |
 | **IATA airport code** | Airports | `Airport.iata` | Three letters. Every airport has one. |
 | **ICAO airport code** | Airports | `Airport.icao` | Four letters. Every airport in the graph has one. |
 | **Harmonized System (HS)** | Goods | `ProductCategory.hs_chapter`, `Industry.hs_section`, `Product.hs_chapter` | HS 2022. Sections and two-digit chapters only. |

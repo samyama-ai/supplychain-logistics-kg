@@ -23,9 +23,9 @@ is generated.
 | Label | Count | Key fields |
 |---|---:|---|
 | Country | 249 | `iso3`, `iso2`, `name`, `region`, `sub_region`, `landlocked_developing`, `lpi_overall`, `lpi_customs`, `lpi_infrastructure`, `lpi_intl_shipments`, `lpi_logistics_quality`, `lpi_tracking`, `lpi_timeliness`, `liner_connectivity`, `container_teu` |
-| Port | 977 | `name`, `iso3`, `locode`, `lat`, `lon`, `scale_rank`, `country_match_km` |
+| Port | 978 | `name`, `iso3`, `locode`, `lat`, `lon`, `scale_rank`, `country_match_km` |
 | Chokepoint | 10 | `name`, `wikidata_id`, `lat`, `lon` |
-| Airport | 1,171 | `iata`, `icao`, `name`, `city`, `iso3`, `lat`, `lon` |
+| Airport | 1,168 | `iata`, `icao`, `name`, `city`, `iso3`, `lat`, `lon` |
 | Industry | 21 | `hs_section`, `hs_section_roman`, `name` |
 | ProductCategory | 96 | `hs_chapter`, `name`, `hs_section` |
 
@@ -42,13 +42,13 @@ measure of traffic.
 | Label | Count | Key fields |
 |---|---:|---|
 | Disruption | 63 | `name`, `kind`, `scope`, `from_date`, `to_date`, `ongoing`, `severity` |
-| TransitMonth | 437 | `chokepoint`, `period`, `year`, `month`, `shipments`, `teu`, `value_usd` |
+| TransitMonth | 440 | `chokepoint`, `period`, `year`, `month`, `shipments`, `teu`, `value_usd` |
 | Product | 110 | `sku`, `name`, `kind`, `family`, `hs_chapter`, `unit_cost_usd`, `unit_weight_kg` |
 | Company | 600 | `name`, `role`, `tier`, `iso3`, `employees`, `reliability` |
-| Facility | 814 | `name`, `kind`, `iso3`, `capacity_pallets`, `cold_chain`, `gateway_km` |
+| Facility | 808 | `name`, `kind`, `iso3`, `capacity_pallets`, `cold_chain`, `gateway_km` |
 | Carrier | 44 | `name`, `mode`, `iso3`, `fleet_size`, `on_time_rate` |
 | PurchaseOrder | 9,000 | `po_number`, `order_date`, `quantity`, `unit_price_usd`, `value_usd`, `incoterm`, `status` |
-| Shipment | 9,744 | `mode`, `status`, `depart_date`, `planned_arrival`, `arrival_date`, `delay_days`, `on_time`, `rerouted`, `distance_km`, `distance_basis`, `value_usd`, `teu` |
+| Shipment | 9,781 | `mode`, `status`, `depart_date`, `planned_arrival`, `arrival_date`, `delay_days`, `on_time`, `rerouted`, `distance_km`, `distance_basis`, `value_usd`, `teu` |
 
 `Disruption.scope` is `chokepoint` or `port`. `Disruption.kind` is
 `disruption`, `restriction`, `storm`, `strike`, `flood`, `congestion` or
@@ -76,7 +76,7 @@ than guessed.
 
 | Edge | From → To | Properties | Count |
 |---|---|---|---:|
-| LOCATED_IN | Port, Airport → Country | | 2,148 |
+| LOCATED_IN | Port, Airport → Country | | 2,146 |
 | PART_OF | ProductCategory → Industry | | 96 |
 
 ### Generated, between two real nodes
@@ -85,37 +85,37 @@ Both ends exist. The connection is invented.
 
 | Edge | From → To | Properties | Count |
 |---|---|---|---:|
-| CONNECTS_TO | Port → Port | `distance_km`, `transit_days`, `chokepoints` | 7,816 |
-| DEPENDS_ON | Country → Port | `import_usd`, `export_usd`, `trade_usd` | 499 |
+| CONNECTS_TO | Port → Port | `distance_km`, `transit_days`, `chokepoints`, `chokepoint_names` | 7,824 |
+| DEPENDS_ON | Country → Port | `import_usd`, `export_usd`, `trade_usd` | 487 |
 
 ### Generated, from a generated node
 
 | Edge | From → To | Properties | Count |
 |---|---|---|---:|
-| AFFECTED | Disruption → Port, Chokepoint | | 164 |
-| OBSERVED_AT | TransitMonth → Chokepoint | | 437 |
-| LOCATED_IN | Facility → Country | | 814 |
+| AFFECTED | Disruption → Port, Chokepoint | | 162 |
+| OBSERVED_AT | TransitMonth → Chokepoint | | 440 |
+| LOCATED_IN | Facility → Country | | 808 |
 | CLASSIFIED_AS | Product → ProductCategory | | 110 |
 | COMPONENT_OF | Product → Product | `quantity` | 173 |
 | BASED_IN | Company, Carrier → Country | | 644 |
 | SUPPLIES | Company → Product | `lead_time_days`, `min_order_qty`, `unit_price_usd` | 889 |
-| OPERATED_BY | Facility → Company | | 814 |
-| SERVED_BY | Facility → Port | `distance_km` | 814 |
-| STOCKS | Facility → Product | `on_hand`, `safety_stock` | 2,471 |
-| PRODUCES | Facility → Product | `units_per_day` | 537 |
-| CALLS_AT | Carrier → Port | `calls` | 6,166 |
+| OPERATED_BY | Facility → Company | | 808 |
+| SERVED_BY | Facility → Port | `distance_km` | 808 |
+| STOCKS | Facility → Product | `on_hand`, `safety_stock` | 2,409 |
+| PRODUCES | Facility → Product | `units_per_day` | 549 |
+| CALLS_AT | Carrier → Port | `calls` | 6,206 |
 | PLACED_BY | PurchaseOrder → Company | | 9,000 |
 | PLACED_WITH | PurchaseOrder → Company | | 9,000 |
 | ORDERS | PurchaseOrder → Product | | 9,000 |
-| FULFILS | Shipment → PurchaseOrder | | 9,744 |
-| CONTAINS | Shipment → Product | `quantity` | 9,744 |
-| CARRIED_BY | Shipment → Carrier | | 9,744 |
-| SHIPPED_FROM | Shipment → Facility | | 9,744 |
-| DELIVERED_TO | Shipment → Facility | | 9,744 |
-| ORIGIN | Shipment → Port, Airport | | 9,563 |
-| DESTINATION | Shipment → Port, Airport | | 9,563 |
-| TRANSITS | Shipment → Chokepoint | `sequence` | 11,768 |
-| IMPACTED_BY | Shipment → Disruption | `effect` | 2,083 |
+| FULFILS | Shipment → PurchaseOrder | | 9,781 |
+| CONTAINS | Shipment → Product | `quantity` | 9,781 |
+| CARRIED_BY | Shipment → Carrier | | 9,781 |
+| SHIPPED_FROM | Shipment → Facility | | 9,781 |
+| DELIVERED_TO | Shipment → Facility | | 9,781 |
+| ORIGIN | Shipment → Port, Airport | | 9,610 |
+| DESTINATION | Shipment → Port, Airport | | 9,610 |
+| TRANSITS | Shipment → Chokepoint | `sequence` | 12,328 |
+| IMPACTED_BY | Shipment → Disruption | `effect` | 2,137 |
 
 `LOCATED_IN` is the one edge type drawn by both layers. It is real when it
 leaves a Port or an Airport and generated when it leaves a Facility.

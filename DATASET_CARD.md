@@ -16,7 +16,7 @@ size_categories:
 
 # Dataset Card for `supplychain-logistics-kg`
 
-**23,336 nodes. 133,289 edges. Real countries, ports, chokepoints and airports
+**23,368 nodes. 134,149 edges. Real countries, ports, chokepoints and airports
 from 8 public sources, with a generated supply chain running between them.**
 
 > Part of the **Samyama** ecosystem. This card describes the dataset; the repository
@@ -29,8 +29,8 @@ places are real. What happens between them is generated.
 
 | Layer | Nodes | Edges | What it holds |
 |---|---:|---:|---|
-| Real | 2,524 | 2,244 | Countries and their World Bank logistics scores, ports, chokepoints, airports, product codes |
-| Generated | 20,812 | 131,045 | Sea lanes, traffic, disruptions, companies, facilities, products, purchase orders, shipments, carriers |
+| Real | 2,522 | 2,242 | Countries and their World Bank logistics scores, ports, chokepoints, airports, product codes |
+| Generated | 20,846 | 131,907 | Sea lanes, traffic, disruptions, companies, facilities, products, purchase orders, shipments, carriers |
 
 **10.8% of nodes are real.** Every node and edge carries `provenance` (`real`
 or `synthetic`), so any query can separate the two.
@@ -65,19 +65,19 @@ TRANSITS, IMPACTED_BY
 | Label | Count | Layer |
 |---|---:|---|
 | Country | 249 | real |
-| Port | 977 | real |
+| Port | 978 | real |
 | Chokepoint | 10 | real |
-| Airport | 1,171 | real |
+| Airport | 1,168 | real |
 | Industry | 21 | real |
 | ProductCategory | 96 | real |
 | Disruption | 63 | generated |
-| TransitMonth | 437 | generated |
+| TransitMonth | 440 | generated |
 | Product | 110 | generated |
 | Company | 600 | generated |
-| Facility | 814 | generated |
+| Facility | 808 | generated |
 | Carrier | 44 | generated |
 | PurchaseOrder | 9,000 | generated |
-| Shipment | 9,744 | generated |
+| Shipment | 9,781 | generated |
 
 Every property and edge count is in [`docs/schema.md`](docs/schema.md).
 
@@ -144,7 +144,7 @@ No snapshot is published. No downloaded data is committed to the repository.
   as Bombay.
 - **A port's country is inferred** from the nearest UN/LOCODE location within
   50 km. Near a border this can be wrong.
-- **104 ports are left out**: 80 with no location near enough to give a
+- **103 ports are left out**: 79 with no location near enough to give a
   country, 24 listed twice.
 - **World Bank scores have different years.** Each is stored with its year.
 - **Chokepoint routing is rule-based.** It is right for Suez, Panama and Hormuz
@@ -155,7 +155,7 @@ Full detail is in [`docs/data-provenance.md`](docs/data-provenance.md).
 
 ## Verification
 
-- 16 catalog queries, each checked against an independent Python
+- 19 catalog queries, each checked against an independent Python
   implementation on the full graph.
 - The loader counts every label and edge type in the graph against what it
   sent, and refuses to load a graph that fails its integrity checks.

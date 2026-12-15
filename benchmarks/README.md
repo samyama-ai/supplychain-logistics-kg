@@ -1,6 +1,6 @@
 # Benchmarks
 
-Sixteen questions, each answered twice.
+Nineteen questions, each answered twice.
 
 | File | |
 |---|---|
@@ -41,7 +41,7 @@ Rows that sort equal may come back in either order.
 
 ## Results
 
-Full graph, 23,336 nodes and 133,289 edges, embedded engine, macOS x86_64,
+Full graph, 23,368 nodes and 134,149 edges, embedded engine, macOS x86_64,
 `samyama` 1.9.0. Fastest of five runs, measured 2026-09-29. Every answer agreed
 with its reference.
 
