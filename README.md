@@ -1,6 +1,6 @@
 # Supply Chain & Logistics Knowledge Graph
 
-**23,336 nodes. 133,289 edges. Real countries, ports, chokepoints and airports
+**23,368 nodes. 134,149 edges. Real countries, ports, chokepoints and airports
 from 8 public sources, with a generated supply chain running between them.**
 
 > Part of the **Samyama** ecosystem — loaded into and queried via the graph engine at [samyama-ai/samyama-graph](https://github.com/samyama-ai/samyama-graph).
@@ -16,8 +16,8 @@ from 8 public sources, with a generated supply chain running between them.**
 
 | Layer | Nodes | Edges | What it holds |
 |---|---:|---:|---|
-| **Real** | 2,524 | 2,244 | Countries and their World Bank logistics scores, ports, chokepoints, airports, product codes |
-| **Generated** | 20,812 | 131,045 | Sea lanes, traffic, disruptions, companies, facilities, products, purchase orders, shipments, carriers |
+| **Real** | 2,522 | 2,242 | Countries and their World Bank logistics scores, ports, chokepoints, airports, product codes |
+| **Generated** | 20,846 | 131,907 | Sea lanes, traffic, disruptions, companies, facilities, products, purchase orders, shipments, carriers |
 
 **The places are real. What happens between them is generated.** No source
 free of restrictions on use publishes port traffic, trade flows or disruption

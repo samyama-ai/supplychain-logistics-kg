@@ -92,8 +92,8 @@ Each family has three finished goods: Standard, Plus and Pro.
 Country.region        5    e.g. Europe
   Country.sub_region  17   e.g. Western Europe
     Country          249
-      Port           977
-      Airport      1,171
+      Port           978
+      Airport      1,168
 ```
 
 Region and sub-region are properties of Country, not nodes. One country,
@@ -110,7 +110,7 @@ placed in one of 16 basins by its coordinates.
 | `NA_EAST` | 173 | `SE_ASIA` | 37 |
 | `MED` | 114 | `W_AFRICA` | 33 |
 | `E_ASIA` | 87 | `SA_WEST` | 28 |
-| `OCEANIA` | 69 | `INDIAN_N` | 26 |
+| `OCEANIA` | 70 | `INDIAN_N` | 26 |
 | `SA_EAST` | 63 | `BLACK_SEA` | 17 |
 | `NA_WEST` | 56 | `E_AFRICA` | 12 |
 | `PERSIAN_GULF` | 11 | `RED_SEA` | 8 |
