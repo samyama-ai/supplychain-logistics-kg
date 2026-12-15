@@ -642,9 +642,14 @@ def lanes(rng, world: World, link) -> None:
             chosen += rng.sample(far, k=min(LANES_PER_PORT - len(chosen), len(far)))
         for dest in chosen:
             km, straits = world.voyage(origin, dest)
+            # The names as well as the count. A route that must avoid one named
+            # strait cannot be chosen from a count, and `voyage` already knows
+            # which ones it crossed. Comma-separated because an edge property
+            # is a scalar; empty when the lane crosses none.
             link("CONNECTS_TO", origin["id"], dest["id"], distance_km=km,
                  transit_days=round(km / SEA_KM_PER_DAY, 2),
-                 chokepoints=len(straits))
+                 chokepoints=len(straits),
+                 chokepoint_names=",".join(straits))
 
 
 def disruptions(rng, world: World, make, link) -> list[dict]:

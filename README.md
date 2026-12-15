@@ -214,7 +214,7 @@ None of this data is committed to the repo. `data/` is git-ignored.
 
 ## Query catalog
 
-Sixteen questions, in [`benchmarks/queries.py`](benchmarks/queries.py).
+Nineteen questions, in [`benchmarks/queries.py`](benchmarks/queries.py).
 `both` means real places joined to generated activity.
 
 | Id | Layer | Question |
@@ -235,13 +235,16 @@ Sixteen questions, in [`benchmarks/queries.py`](benchmarks/queries.py).
 | SC14 | both | How much of the graph is real |
 | SC15 | real | Logistics performance, ports and airports by economy |
 | SC16 | real | How traded goods are classified |
+| SC17 | both | Where to divert when a port goes down |
+| SC18 | generated | Which lanes a chokepoint closure would strand |
+| SC19 | generated | What going round costs |
 
 **Every answer is checked.** Each query is written a second time in plain
 Python, and the two must agree on the rows, their order, and which rows a
 `LIMIT` kept.
 
 ```bash
-python -m benchmarks.run             # run, time and check all sixteen
+python -m benchmarks.run             # run, time and check all nineteen
 ```
 
 ## MCP server

@@ -85,7 +85,7 @@ Both ends exist. The connection is invented.
 
 | Edge | From → To | Properties | Count |
 |---|---|---|---:|
-| CONNECTS_TO | Port → Port | `distance_km`, `transit_days`, `chokepoints` | 7,816 |
+| CONNECTS_TO | Port → Port | `distance_km`, `transit_days`, `chokepoints`, `chokepoint_names` | 7,816 |
 | DEPENDS_ON | Country → Port | `import_usd`, `export_usd`, `trade_usd` | 499 |
 
 ### Generated, from a generated node

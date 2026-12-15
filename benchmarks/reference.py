@@ -264,11 +264,97 @@ def sc16(g: Graph, limit):
     return rows, [(-r[2], r[0]) for r in rows]
 
 
+def _disrupted_places(g: Graph) -> set:
+    """Every port or chokepoint id some disruption hit."""
+    return {e["dst"] for e in g.by_type["AFFECTED"]}
+
+
+def _facilities_per_port(g: Graph) -> dict:
+    counts: dict[str, int] = defaultdict(int)
+    for e in g.by_type["SERVED_BY"]:
+        counts[e["dst"]] += 1
+    return counts
+
+
+def sc17(g: Graph, port, limit):
+    disrupted = _disrupted_places(g)
+    facilities = _facilities_per_port(g)
+    rows, keys = [], []
+    for lane, origin, alt in g.pairs("CONNECTS_TO"):
+        if origin["name"] != port or alt["id"] in disrupted:
+            continue
+        rows.append([alt["name"], alt["iso3"], lane["distance_km"],
+                     lane["transit_days"], facilities[alt["id"]]])
+        keys.append((lane["distance_km"], alt["name"]))
+    order = sorted(range(len(rows)), key=lambda i: keys[i])
+    return [rows[i] for i in order], [keys[i] for i in order]
+
+
+def _lanes_by_source(g: Graph) -> dict:
+    """Outgoing sea lanes, as {port id: [(edge, destination id)]}."""
+    out: dict[str, list] = defaultdict(list)
+    for e in g.by_type["CONNECTS_TO"]:
+        out[e["src"]].append((e, e["dst"]))
+    return out
+
+
+def _crosses(lane: dict, chokepoint: str) -> bool:
+    return chokepoint in (lane.get("chokepoint_names") or "")
+
+
+def _ways_round(g: Graph, lanes, origin_id, dest_id, chokepoint):
+    """Every one-stop route from origin to destination clear of the strait.
+
+    Returns the total distance of each, so a caller can count them or take
+    the shortest.
+    """
+    found = []
+    for first, via_id in lanes[origin_id]:
+        if _crosses(first, chokepoint):
+            continue
+        for second, end_id in lanes[via_id]:
+            if end_id != dest_id or _crosses(second, chokepoint):
+                continue
+            found.append(first["distance_km"] + second["distance_km"])
+    return found
+
+
+def sc18(g: Graph, chokepoint, limit):
+    lanes = _lanes_by_source(g)
+    rows, keys = [], []
+    for lane, origin, dest in g.pairs("CONNECTS_TO"):
+        if not _crosses(lane, chokepoint):
+            continue
+        n = len(_ways_round(g, lanes, origin["id"], dest["id"], chokepoint))
+        rows.append([origin["name"], dest["name"], lane["distance_km"], n])
+        keys.append((n, -lane["distance_km"], origin["name"], dest["name"]))
+    order = sorted(range(len(rows)), key=lambda i: keys[i])
+    return [rows[i] for i in order], [keys[i] for i in order]
+
+
+def sc19(g: Graph, chokepoint, limit):
+    lanes = _lanes_by_source(g)
+    rows, keys = [], []
+    for lane, origin, dest in g.pairs("CONNECTS_TO"):
+        if not _crosses(lane, chokepoint):
+            continue
+        round_about = _ways_round(g, lanes, origin["id"], dest["id"], chokepoint)
+        if not round_about:
+            continue
+        detour = min(round_about)
+        extra = rounded(detour - lane["distance_km"])
+        rows.append([origin["name"], dest["name"], lane["distance_km"],
+                     detour, extra])
+        keys.append((-extra, origin["name"], dest["name"]))
+    order = sorted(range(len(rows)), key=lambda i: keys[i])
+    return [rows[i] for i in order], [keys[i] for i in order]
+
+
 REFERENCES = {
     "SC01": sc01, "SC02": sc02, "SC03": sc03, "SC04": sc04, "SC05": sc05,
     "SC06": sc06, "SC07": sc07, "SC08": sc08, "SC09": sc09, "SC10": sc10,
     "SC11": sc11, "SC12": sc12, "SC13": sc13, "SC14": sc14, "SC15": sc15,
-    "SC16": sc16,
+    "SC16": sc16, "SC17": sc17, "SC18": sc18, "SC19": sc19,
 }
 
 
