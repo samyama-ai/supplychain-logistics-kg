@@ -169,6 +169,60 @@ own at start-up.
 
 ## Schema
 
+<!-- schema:begin -->
+<!-- samyama schema supplychain-logistics-kg.sgsnap | Samyama Graph v1.20.0 | sha256 eaf420d561db7cc6b720045c5fe808aefb02428408ac051520bc1a31eb9c33e1 | 2026-12-24 -->
+```mermaid
+graph LR
+    Airport["Airport<br/>1166"]
+    Carrier["Carrier<br/>44"]
+    Chokepoint["Chokepoint<br/>10"]
+    Company["Company<br/>600"]
+    Country["Country<br/>249"]
+    Disruption["Disruption<br/>63"]
+    Facility["Facility<br/>808"]
+    Industry["Industry<br/>21"]
+    Port["Port<br/>978"]
+    Product["Product<br/>110"]
+    ProductCategory["ProductCategory<br/>96"]
+    PurchaseOrder["PurchaseOrder<br/>9000"]
+    Shipment["Shipment<br/>9782"]
+    TransitMonth["TransitMonth<br/>440"]
+    Airport -->|"LOCATED_IN (1166)"| Country
+    Carrier -->|"BASED_IN (44)"| Country
+    Carrier -->|"CALLS_AT (6202)"| Port
+    Company -->|"BASED_IN (600)"| Country
+    Company -->|"SUPPLIES (889)"| Product
+    Country -->|"DEPENDS_ON (487)"| Port
+    Disruption -->|"AFFECTED (4)"| Chokepoint
+    Disruption -->|"AFFECTED (158)"| Port
+    Facility -->|"LOCATED_IN (808)"| Country
+    Facility -->|"OPERATED_BY (808)"| Company
+    Facility -->|"PRODUCES (549)"| Product
+    Facility -->|"SERVED_BY (808)"| Port
+    Facility -->|"STOCKS (2409)"| Product
+    Port -->|"CONNECTS_TO (7824)"| Port
+    Port -->|"LOCATED_IN (978)"| Country
+    Product -->|"CLASSIFIED_AS (110)"| ProductCategory
+    Product -->|"COMPONENT_OF (173)"| Product
+    ProductCategory -->|"PART_OF (96)"| Industry
+    PurchaseOrder -->|"ORDERS (9000)"| Product
+    PurchaseOrder -->|"PLACED_BY (9000)"| Company
+    PurchaseOrder -->|"PLACED_WITH (9000)"| Company
+    Shipment -->|"CARRIED_BY (9782)"| Carrier
+    Shipment -->|"CONTAINS (9782)"| Product
+    Shipment -->|"DELIVERED_TO (9782)"| Facility
+    Shipment -->|"DESTINATION (689)"| Airport
+    Shipment -->|"DESTINATION (8922)"| Port
+    Shipment -->|"FULFILS (9782)"| PurchaseOrder
+    Shipment -->|"IMPACTED_BY (2140)"| Disruption
+    Shipment -->|"ORIGIN (689)"| Airport
+    Shipment -->|"ORIGIN (8922)"| Port
+    Shipment -->|"SHIPPED_FROM (9782)"| Facility
+    Shipment -->|"TRANSITS (12326)"| Chokepoint
+    TransitMonth -->|"OBSERVED_AT (440)"| Chokepoint
+```
+<!-- schema:end -->
+
 **14 node labels** — Country, Industry, ProductCategory, Port, Chokepoint,
 Airport, Disruption, TransitMonth, Product, Company, Facility, Carrier,
 PurchaseOrder, Shipment
